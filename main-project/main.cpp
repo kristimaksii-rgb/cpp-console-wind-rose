@@ -2,6 +2,7 @@
 #include <iomanip>
 #include "wind_rose.h"
 #include "file_reader.h"
+#include "filter.h"
 
 using namespace std;
 
@@ -27,9 +28,34 @@ int main()
     try
     {
         read("data.txt", records, size);
+
+        int choice;
+        cout << "Выберите критерий фильтрации:\n";
+        cout << "1. Дни с ветром West, NorthWest или North\n";
+        cout << "2. Дни со скоростью ветра больше 5 м/с\n";
+        cout << "Ваш выбор: ";
+        cin >> choice;
+
+        if (choice == 1 || choice == 2)
+        {
+            bool (*check_func)(wind_record*) = (choice == 1) ? check_wind_direction : check_wind_speed;
+            int filtered_size = 0;
+            wind_record** filtered = filter(records, size, check_func, filtered_size);
+
+            cout << "\n***** Результат фильтрации *****\n";
+            for (int i = 0; i < filtered_size; i++)
+            {
+                output(filtered[i]);
+            }
+            delete[] filtered;
+        }
+        else
+        {
+            cout << "Некорректный выбор!\n";
+        }
+
         for (int i = 0; i < size; i++)
         {
-            output(records[i]);
             delete records[i];
         }
     }
