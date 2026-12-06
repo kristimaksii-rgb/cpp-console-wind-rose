@@ -3,6 +3,7 @@
 #include "wind_rose.h"
 #include "file_reader.h"
 #include "filter.h"
+#include "sort.h"
 
 using namespace std;
 
@@ -29,10 +30,17 @@ int main()
     {
         read("data.txt", records, size);
 
+        cout << "***** Исходные данные *****\n";
+        for (int i = 0; i < size; i++)
+        {
+            output(records[i]);
+        }
+
         int choice;
-        cout << "Выберите критерий фильтрации:\n";
-        cout << "1. Дни с ветром West, NorthWest или North\n";
-        cout << "2. Дни со скоростью ветра больше 5 м/с\n";
+        cout << "\nВыберите действие:\n";
+        cout << "1. Фильтрация: дни с ветром West, NorthWest или North\n";
+        cout << "2. Фильтрация: дни со скоростью ветра больше 5 м/с\n";
+        cout << "3. Сортировка данных\n";
         cout << "Ваш выбор: ";
         cin >> choice;
 
@@ -48,6 +56,45 @@ int main()
                 output(filtered[i]);
             }
             delete[] filtered;
+        }
+        else if (choice == 3)
+        {
+            int sort_method, sort_criteria;
+            cout << "\nВыберите метод сортировки:\n";
+            cout << "1. Шейкерная сортировка (Shaker sort)\n";
+            cout << "2. Сортировка слиянием (Merge sort)\n";
+            cout << "Ваш выбор: ";
+            cin >> sort_method;
+
+            cout << "\nВыберите критерий сортировки:\n";
+            cout << "1. По убыванию скорости ветра\n";
+            cout << "2. По возрастанию направления, месяца и дня\n";
+            cout << "Ваш выбор: ";
+            cin >> sort_criteria;
+
+            void (*sort_funcs[])(wind_record**, int, int (*)(wind_record*, wind_record*)) = {
+                shaker_sort,
+                merge_sort
+            };
+            int (*cmp_funcs[])(wind_record*, wind_record*) = {
+                cmp_by_speed_desc,
+                cmp_by_dir_month_day_asc
+            };
+
+            if (sort_method >= 1 && sort_method <= 2 && sort_criteria >= 1 && sort_criteria <= 2)
+            {
+                sort_funcs[sort_method - 1](records, size, cmp_funcs[sort_criteria - 1]);
+
+                cout << "\n***** Результат сортировки *****\n";
+                for (int i = 0; i < size; i++)
+                {
+                    output(records[i]);
+                }
+            }
+            else
+            {
+                cout << "Некорректный выбор!\n";
+            }
         }
         else
         {
