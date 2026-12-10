@@ -142,12 +142,14 @@
     <ClCompile Include="file_reader.cpp" />
     <ClCompile Include="filter.cpp" />
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="processing.cpp" />
     <ClCompile Include="sort.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="constants.h" />
     <ClInclude Include="file_reader.h" />
     <ClInclude Include="filter.h" />
+    <ClInclude Include="processing.h" />
     <ClInclude Include="sort.h" />
     <ClInclude Include="wind_rose.h" />
   </ItemGroup>
