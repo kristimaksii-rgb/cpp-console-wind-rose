@@ -4,7 +4,7 @@
 wind_record** filter(
 	wind_record* array[],
 	int size,
-	bool (check)(wind_record element),
+	bool (*check)( wind_record* element),
 	int& result_size)
 {
 	wind_record** result = new wind_record * [size];
