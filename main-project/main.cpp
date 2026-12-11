@@ -1,5 +1,6 @@
 #include <iostream>
 #include <iomanip>
+#include <windows.h>
 #include "wind_rose.h"
 #include "file_reader.h"
 #include "filter.h"
@@ -12,16 +13,19 @@ void output(wind_record* record)
     cout << setw(2) << setfill('0') << record->day << "."
         << setw(2) << setfill('0') << record->month << " | "
         << setw(10) << setfill(' ') << left << record->direction << " | "
-        << fixed << setprecision(1) << record->speed << " Ð¼/Ñ" << endl;
+        << fixed << setprecision(1) << record->speed << " ì/ñ" << endl;
 }
 
 int main()
 {
-    setlocale(LC_ALL, "Russian");
-    cout << "Ð›Ð°Ð±Ð¾Ñ€Ð°Ñ‚Ð¾Ñ€Ð½Ð°Ñ Ñ€Ð°Ð±Ð¾Ñ‚Ð° â„–8. GIT\n";
-    cout << "Ð’Ð°Ñ€Ð¸Ð°Ð½Ñ‚ â„–6. Ð Ð¾Ð·Ð° Ð²ÐµÑ‚Ñ€Ð¾Ð²\n";
-    cout << "ÐÐ²Ñ‚Ð¾Ñ€: ÐœÐ°ÐºÑÐ¸Ð¼Ð¾Ð²Ð° ÐšÑ€Ð¸ÑÑ‚Ð¸Ð½Ð°\n";
-    cout << "Ð“Ñ€ÑƒÐ¿Ð¿Ð°: 26ÐŸÐ¸Ð½Ð¶1Ð´\n\n";
+    SetConsoleCP(1251);
+    SetConsoleOutputCP(1251);
+
+
+    cout << "Ëàáîðàòîðíàÿ ðàáîòà ¹8. GIT\n";
+    cout << "Âàðèàíò ¹6. Ðîçà âåòðîâ\n";
+    cout << "Àâòîð: Ìàêñèìîâà Êðèñòèíà\n";
+    cout << "Ãðóïïà: 26Ïèíæ1ä\n\n";
 
     wind_record* records[MAX_FILE_ROWS_COUNT];
     int size = 0;
@@ -30,18 +34,19 @@ int main()
     {
         read("data.txt", records, size);
 
-        cout << "***** Ð˜ÑÑ…Ð¾Ð´Ð½Ñ‹Ðµ Ð´Ð°Ð½Ð½Ñ‹Ðµ *****\n";
+
+        cout << "***** Èñõîäíûå äàííûå *****\n";
         for (int i = 0; i < size; i++)
         {
             output(records[i]);
         }
 
         int choice;
-        cout << "\nÐ’Ñ‹Ð±ÐµÑ€Ð¸Ñ‚Ðµ Ð´ÐµÐ¹ÑÑ‚Ð²Ð¸Ðµ:\n";
-        cout << "1. Ð¤Ð¸Ð»ÑŒÑ‚Ñ€Ð°Ñ†Ð¸Ñ: Ð´Ð½Ð¸ Ñ Ð²ÐµÑ‚Ñ€Ð¾Ð¼ West, NorthWest Ð¸Ð»Ð¸ North\n";
-        cout << "2. Ð¤Ð¸Ð»ÑŒÑ‚Ñ€Ð°Ñ†Ð¸Ñ: Ð´Ð½Ð¸ ÑÐ¾ ÑÐºÐ¾Ñ€Ð¾ÑÑ‚ÑŒÑŽ Ð²ÐµÑ‚Ñ€Ð° Ð±Ð¾Ð»ÑŒÑˆÐµ 5 Ð¼/Ñ\n";
-        cout << "3. Ð¡Ð¾Ñ€Ñ‚Ð¸Ñ€Ð¾Ð²ÐºÐ° Ð´Ð°Ð½Ð½Ñ‹Ñ…\n";
-        cout << "Ð’Ð°Ñˆ Ð²Ñ‹Ð±Ð¾Ñ€: ";
+        cout << "\nÂûáåðèòå äåéñòâèå:\n";
+        cout << "1. Ôèëüòðàöèÿ: äíè ñ âåòðîì West, NorthWest èëè North\n";
+        cout << "2. Ôèëüòðàöèÿ: äíè ñî ñêîðîñòüþ âåòðà áîëüøå 5 ì/ñ\n";
+        cout << "3. Ñîðòèðîâêà äàííûõ\n";
+        cout << "Âàø âûáîð: ";
         cin >> choice;
 
         if (choice == 1 || choice == 2)
@@ -50,7 +55,7 @@ int main()
             int filtered_size = 0;
             wind_record** filtered = filter(records, size, check_func, filtered_size);
 
-            cout << "\n***** Ð ÐµÐ·ÑƒÐ»ÑŒÑ‚Ð°Ñ‚ Ñ„Ð¸Ð»ÑŒÑ‚Ñ€Ð°Ñ†Ð¸Ð¸ *****\n";
+            cout << "\n***** Ðåçóëüòàò ôèëüòðàöèè *****\n";
             for (int i = 0; i < filtered_size; i++)
             {
                 output(filtered[i]);
@@ -60,16 +65,16 @@ int main()
         else if (choice == 3)
         {
             int sort_method, sort_criteria;
-            cout << "\nÐ’Ñ‹Ð±ÐµÑ€Ð¸Ñ‚Ðµ Ð¼ÐµÑ‚Ð¾Ð´ ÑÐ¾Ñ€Ñ‚Ð¸Ñ€Ð¾Ð²ÐºÐ¸:\n";
-            cout << "1. Ð¨ÐµÐ¹ÐºÐµÑ€Ð½Ð°Ñ ÑÐ¾Ñ€Ñ‚Ð¸Ñ€Ð¾Ð²ÐºÐ° (Shaker sort)\n";
-            cout << "2. Ð¡Ð¾Ñ€Ñ‚Ð¸Ñ€Ð¾Ð²ÐºÐ° ÑÐ»Ð¸ÑÐ½Ð¸ÐµÐ¼ (Merge sort)\n";
-            cout << "Ð’Ð°Ñˆ Ð²Ñ‹Ð±Ð¾Ñ€: ";
+            cout << "\nÂûáåðèòå ìåòîä ñîðòèðîâêè:\n";
+            cout << "1. Øåéêåðíàÿ ñîðòèðîâêà (Shaker sort)\n";
+            cout << "2. Ñîðòèðîâêà ñëèÿíèåì (Merge sort)\n";
+            cout << "Âàø âûáîð: ";
             cin >> sort_method;
 
-            cout << "\nÐ’Ñ‹Ð±ÐµÑ€Ð¸Ñ‚Ðµ ÐºÑ€Ð¸Ñ‚ÐµÑ€Ð¸Ð¹ ÑÐ¾Ñ€Ñ‚Ð¸Ñ€Ð¾Ð²ÐºÐ¸:\n";
-            cout << "1. ÐŸÐ¾ ÑƒÐ±Ñ‹Ð²Ð°Ð½Ð¸ÑŽ ÑÐºÐ¾Ñ€Ð¾ÑÑ‚Ð¸ Ð²ÐµÑ‚Ñ€Ð°\n";
-            cout << "2. ÐŸÐ¾ Ð²Ð¾Ð·Ñ€Ð°ÑÑ‚Ð°Ð½Ð¸ÑŽ Ð½Ð°Ð¿Ñ€Ð°Ð²Ð»ÐµÐ½Ð¸Ñ, Ð¼ÐµÑÑÑ†Ð° Ð¸ Ð´Ð½Ñ\n";
-            cout << "Ð’Ð°Ñˆ Ð²Ñ‹Ð±Ð¾Ñ€: ";
+            cout << "\nÂûáåðèòå êðèòåðèé ñîðòèðîâêè:\n";
+            cout << "1. Ïî óáûâàíèþ ñêîðîñòè âåòðà\n";
+            cout << "2. Ïî âîçðàñòàíèþ íàïðàâëåíèÿ, ìåñÿöà è äíÿ\n";
+            cout << "Âàø âûáîð: ";
             cin >> sort_criteria;
 
             void (*sort_funcs[])(wind_record**, int, int (*)(wind_record*, wind_record*)) = {
@@ -85,7 +90,7 @@ int main()
             {
                 sort_funcs[sort_method - 1](records, size, cmp_funcs[sort_criteria - 1]);
 
-                cout << "\n***** Ð ÐµÐ·ÑƒÐ»ÑŒÑ‚Ð°Ñ‚ ÑÐ¾Ñ€Ñ‚Ð¸Ñ€Ð¾Ð²ÐºÐ¸ *****\n";
+                cout << "\n***** Ðåçóëüòàò ñîðòèðîâêè *****\n";
                 for (int i = 0; i < size; i++)
                 {
                     output(records[i]);
@@ -93,12 +98,12 @@ int main()
             }
             else
             {
-                cout << "ÐÐµÐºÐ¾Ñ€Ñ€ÐµÐºÑ‚Ð½Ñ‹Ð¹ Ð²Ñ‹Ð±Ð¾Ñ€!\n";
+                cout << "Íåêîððåêòíûé âûáîð!\n";
             }
         }
         else
         {
-            cout << "ÐÐµÐºÐ¾Ñ€Ñ€ÐµÐºÑ‚Ð½Ñ‹Ð¹ Ð²Ñ‹Ð±Ð¾Ñ€!\n";
+            cout << "Íåêîððåêòíûé âûáîð!\n";
         }
 
         for (int i = 0; i < size; i++)
