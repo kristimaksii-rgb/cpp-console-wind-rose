@@ -1,9 +1,11 @@
+
 #include <iostream>
-#include <iomanip>
+#include <windows.h>
 #include "wind_rose.h"
 #include "file_reader.h"
 #include "filter.h"
 #include "sort.h"
+#include <iomanip>
 
 using namespace std;
 
@@ -18,7 +20,7 @@ void output(wind_record* record)
 int main()
 {
     setlocale(LC_ALL, "Russian");
-    cout << "Лабораторная работа №8. GIT\n";
+    cout << "Лабораторная работаы №8. GIT\n";
     cout << "Вариант №6. Роза ветров\n";
     cout << "Автор: Максимова Кристина\n";
     cout << "Группа: 26Пинж1д\n\n";
